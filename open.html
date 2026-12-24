@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Prefer a white browser toolbar where website theme colors are supported. -->
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="This was made with the hope that you could take a little moment for yourself and enjoy a slice of cake.">
+  <title>happy birthday</title>
+  <link rel="preload" href="birthday-artwork.svg" as="image" type="image/svg+xml">
+  <style>
+    :root { color-scheme: light; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: #fff; }
+    body { margin: 0; min-width: 320px; background: #fff; }
+    img { display: block; }
+    a { -webkit-tap-highlight-color: transparent; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .desktop-layout {
+      position: relative;
+      width: min(100%, 174.018vh);
+      aspect-ratio: 1728 / 993;
+      margin: 0 auto;
+    }
+    .vector-artwork { width: 100%; height: 100%; }
+    .desktop-photo {
+      position: absolute;
+      left: 38.085%; top: 43.415%; width: 22.033%; height: 25.561%;
+      object-fit: cover;
+    }
+    .download-candle {
+      position: absolute; z-index: 5;
+      top: 3.5%; right: 2.38%; width: 5.5%; height: 7.8%;
+      cursor: pointer; outline-offset: 2px; border-radius: 2px;
+    }
+    .download-candle:focus-visible { outline: 1.5px solid #222; }
+    .download-candle::after {
+      position: absolute; top: 82%; left: 50%; transform: translateX(-50%) translateY(-4px);
+      content: 'PREVIEW'; white-space: nowrap; font: 10px/1.3 Georgia,serif; letter-spacing: .08em;
+      opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s;
+    }
+    .download-candle:hover::after, .download-candle:focus-visible::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .download-candle img { display: none; }
+    /* PDF preview modal, separate from the existing artwork. */
+    .pdf-preview {
+      position: fixed; inset: 0; width: min(94vw, 900px); height: min(90dvh, 850px);
+      max-width: none; max-height: none; margin: auto; padding: 0;
+      border: 1px solid #d9d9d9; border-radius: 0; background: #fff;
+      color: #111; box-shadow: 0 12px 45px rgba(0, 0, 0, .12);
+    }
+    .pdf-preview::backdrop { background: rgba(255,255,255,.83); }
+    .pdf-preview[open] { display: flex; flex-direction: column; }
+    .preview-toolbar {
+      flex: none; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 18px; border-bottom: 1px solid #e3e3e3;
+      font: 12px/1.4 Georgia, serif; letter-spacing: .04em;
+    }
+    .preview-close { background: transparent; color: #111; font: 25px/1 Arial, sans-serif; padding: 0 4px; border: 0; cursor: pointer; }
+    .preview-close:focus-visible, .preview-actions a:focus-visible { outline: 2px solid #555; outline-offset: 3px; }
+    .pdf-frame { display: block; flex: 1 1 auto; min-height: 0; width: 100%; border: 0; background: #f7f7f7; }
+    .preview-actions {
+      display: flex; flex: none; justify-content: flex-end; align-items: center; gap: 22px;
+      border-top: 1px solid #e3e3e3; padding: 14px 18px;
+      font: 12px/1.4 Georgia, serif;
+    }
+    .preview-actions a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
+    .preview-actions .download-pdf { text-decoration: none; padding: 10px 15px; border: 1px solid #111; }
+    body.preview-open { overflow: hidden; }
+    .mobile-layout { display: none; }
+    @media (max-width: 800px) {
+      .desktop-layout { display: none; }
+      .mobile-layout { display: block; position: relative; min-height: 100svh; }
+      .mobile-layout .download-candle {
+        top: 16px; right: 19px; width: 86px; height: 75px;
+      }
+      .mobile-layout .download-candle img { width: 100%; height: auto; display: block; }
+      .mobile-content {
+        width: min(100%, 530px);
+        margin: 0 auto;
+        padding: clamp(135px, 25svh, 190px) 19px 62px;
+      }
+      .mobile-message { width: min(100%, 355px); height: auto; margin-left: min(5.5%, 26px); }
+      .mobile-photo { width: 100%; height: auto; margin-top: clamp(48px, 9vh, 77px); }
+    }
+    @media (max-width: 600px) {
+      .pdf-preview { width: 100vw; height: 100dvh; border: 0; }
+      .preview-toolbar { padding: 16px; }
+      .preview-actions { justify-content: space-between; gap: 12px; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+      .preview-actions .download-pdf { padding: 11px 14px; }
+    }
+    @media (max-width: 390px) {
+      .mobile-content { padding-left: 13px; padding-right: 13px; }
+      .mobile-message { width: min(100%, 343px); margin-left: 4.2%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .download-candle::after { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="sr-only">HAPPY BIRTHDAY!</h1>
+    <p class="sr-only">This was made with the hope that you could take a little moment for yourself and enjoy a slice of cake.</p>
+    <section class="desktop-layout" aria-label="Birthday greeting">
+      <img class="vector-artwork" src="birthday-artwork.svg" width="1728" height="993" alt="" draggable="false">
+      <img class="desktop-photo" src="cake-photo.webp" width="1920" height="1280" alt="A hand holding a little strawberry cake" draggable="false">
+      <a class="download-candle" href="birthday-cake-template.pdf" target="_blank" rel="noopener" data-pdf-preview aria-label="Preview and download the printable birthday cake PDF by clicking the candle" title="Preview birthday cake PDF"><span class="sr-only">Preview birthday cake PDF</span></a>
+    </section>
+    <section class="mobile-layout" aria-label="Birthday greeting on mobile">
+      <a class="download-candle" href="birthday-cake-template.pdf" target="_blank" rel="noopener" data-pdf-preview aria-label="Preview and download the printable birthday cake PDF by clicking the candle" title="Preview birthday cake PDF">
+        <img src="birthday-candle.png" alt="" width="340" height="252">
+      </a>
+      <div class="mobile-content">
+        <img class="mobile-message" src="birthday-message.webp" alt="" width="1272" height="660">
+        <img class="mobile-photo" src="cake-photo.webp" alt="A hand holding a little strawberry cake" width="1920" height="1280">
+      </div>
+    </section>
+  </main>
+  <dialog class="pdf-preview" id="pdf-preview" aria-labelledby="preview-heading">
+    <div class="preview-toolbar">
+      <span id="preview-heading">HAPPY BIRTHDAY! — CAKE TEMPLATE</span>
+      <button type="button" class="preview-close" data-close-preview aria-label="Close PDF preview">&times;</button>
+    </div>
+    <iframe class="pdf-frame" title="Birthday cake template PDF preview" data-pdf-frame src="about:blank"></iframe>
+    <div class="preview-actions">
+      <a href="birthday-cake-template.pdf" target="_blank" rel="noopener">OPEN PDF</a>
+      <a class="download-pdf" href="birthday-cake-template.pdf" download="birthday-cake-template.pdf">DOWNLOAD PDF</a>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('pdf-preview');
+      const frame = dialog.querySelector('[data-pdf-frame]');
+      const triggers = document.querySelectorAll('[data-pdf-preview]');
+      const close = dialog.querySelector('[data-close-preview]');
+      const pdf = 'birthday-cake-template.pdf#view=FitH';
+      let previousFocus = null;
+
+      const hidePreview = () => {
+        dialog.close();
+      };
+      triggers.forEach(trigger => trigger.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (typeof dialog.showModal !== 'function') return; // Browser fallback: open PDF tab
+        event.preventDefault();
+        previousFocus = trigger;
+        if (frame.getAttribute('src') === 'about:blank') frame.setAttribute('src', pdf);
+        dialog.showModal();
+        document.body.classList.add('preview-open');
+      }));
+      close.addEventListener('click', hidePreview);
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) hidePreview();
+      });
+      dialog.addEventListener('close', () => {
+        document.body.classList.remove('preview-open');
+        previousFocus?.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
